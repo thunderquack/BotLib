@@ -1,7 +1,7 @@
 ﻿using BotLib.Engine.AdminTasks;
 using System;
 
-namespace BotLib.FSM.FSMEventArgs
+namespace BotLib.Fsm.FsmEventArgs
 {
     public class AdminTaskCompleteEventArgs : EventArgs
     {

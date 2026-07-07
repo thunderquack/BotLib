@@ -3,7 +3,7 @@ using System;
 
 namespace BotLib.Engine
 {
-    internal class FSMBotConfig : ConfigStorage
+    internal class FsmBotConfig : ConfigStorage
     {
         public int MainAdminId => Convert.ToInt32(this["MainAdminId"]);
 
@@ -18,7 +18,7 @@ namespace BotLib.Engine
             set => this["StartTime"] = JsonConvert.SerializeObject(value);
         }
 
-        public FSMBotConfig(string FileName) : base(FileName)
+        public FsmBotConfig(string FileName) : base(FileName)
         {
         }
     }

@@ -1,9 +1,9 @@
 ﻿using BotLib.Engine.Commands;
 using BotLib.Engine.Messages;
-using BotLib.FSM.FSMEventArgs;
+using BotLib.Fsm.FsmEventArgs;
 using System;
 
-namespace BotLib.FSM
+namespace BotLib.Fsm
 {
     public abstract class BotState
     {

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Telegram.Bot.Types.Enums;
 
-namespace BotLib.FSM.HelperStates
+namespace BotLib.Fsm.HelperStates
 {
     public abstract class MultipleButtonsState : BotState
     {

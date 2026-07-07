@@ -1,5 +1,5 @@
 ﻿using BotLib.Engine;
-using BotLib.FSM;
+using BotLib.Fsm;
 using System;
 
 namespace TestConsoleApp

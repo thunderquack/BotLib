@@ -1,4 +1,4 @@
-﻿using BotLib.FSM.FSMEventArgs;
+﻿using BotLib.Fsm.FsmEventArgs;
 using System;
 using System.Collections.Generic;
 using System.Timers;

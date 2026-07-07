@@ -1,6 +1,6 @@
 ﻿using BotLib.Engine.Commands;
 using BotLib.Engine.Messages;
-using BotLib.FSM;
+using BotLib.Fsm;
 
 namespace TestConsoleApp
 {

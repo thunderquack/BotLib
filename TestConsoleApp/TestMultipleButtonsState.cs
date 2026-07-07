@@ -1,6 +1,6 @@
 ﻿using BotLib.Engine.Messages;
-using BotLib.FSM;
-using BotLib.FSM.HelperStates;
+using BotLib.Fsm;
+using BotLib.Fsm.HelperStates;
 using System.Collections.Generic;
 using Telegram.Bot.Types.Enums;
 

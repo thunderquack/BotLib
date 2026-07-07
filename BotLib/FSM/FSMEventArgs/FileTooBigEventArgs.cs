@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace BotLib.FSM.FSMEventArgs
+namespace BotLib.Fsm.FsmEventArgs
 {
     public class FileTooBigEventArgs : EventArgs
     {

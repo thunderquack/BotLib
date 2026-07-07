@@ -2,8 +2,8 @@
 using BotLib.Engine.Commands;
 using BotLib.Engine.Exceptions;
 using BotLib.Engine.Messages;
-using BotLib.FSM;
-using BotLib.FSM.FSMEventArgs;
+using BotLib.Fsm;
+using BotLib.Fsm.FsmEventArgs;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -30,7 +30,7 @@ namespace BotLib.Engine
         private const string CONFIG_DIR = "botconfig";
         private const string PARAMETRIC_COMMAND_PALETTE = "\\/start (.*)";
         private readonly string configFile = Path.Combine(CONFIG_DIR, "botconfig.json");
-        private readonly FSMBotConfig FSMConfig;
+        private readonly FsmBotConfig FsmConfig;
         private readonly Dictionary<long, BotMachine> machines;
         private readonly TelegramMessageSender sender;
         private Type botMachineType;
@@ -45,7 +45,7 @@ namespace BotLib.Engine
             machines = new Dictionary<long, BotMachine>();
             LastMessageIds = new Dictionary<long, int>();
             AdminTasker = new AdminTasker(this);
-            FSMConfig = new FSMBotConfig(configFile);
+            FsmConfig = new FsmBotConfig(configFile);
             if (initStateType.IsSubclassOf(typeof(BotState)))
             {
                 SetInitStateType(initStateType);
@@ -419,8 +419,8 @@ namespace BotLib.Engine
             FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(assembly.Location);
             string version = fvi.FileVersion;
             me = this.GetMeAsync().Result.Username;
-            Console.WriteLine(string.Format("Bot {0}, BotLib v.{1} is starting, previous start time is {2}", me, version, FSMConfig.StartTime));
-            FSMConfig.StartTime = DateTime.UtcNow;
+            Console.WriteLine(string.Format("Bot {0}, BotLib v.{1} is starting, previous start time is {2}", me, version, FsmConfig.StartTime));
+            FsmConfig.StartTime = DateTime.UtcNow;
         }
 
         private bool MachineExists(long UserId)

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace BotLib.FSM.HelperStates
+namespace BotLib.Fsm.HelperStates
 {
     public abstract class TwoButtonsState : MultipleButtonsState
     {

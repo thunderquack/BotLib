@@ -1,4 +1,4 @@
-﻿namespace BotLib.FSM.FSMEventArgs
+﻿namespace BotLib.Fsm.FsmEventArgs
 {
     public class ParametricStartEventArgs
     {

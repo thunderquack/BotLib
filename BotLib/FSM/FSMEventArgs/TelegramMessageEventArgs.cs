@@ -1,6 +1,6 @@
 ﻿using BotLib.Engine.Messages;
 
-namespace BotLib.FSM.FSMEventArgs
+namespace BotLib.Fsm.FsmEventArgs
 {
     public class TelegramMessageEventArgs : System.EventArgs
     {

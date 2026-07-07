@@ -3,7 +3,7 @@ using BotLib.Engine.Messages;
 using System;
 using System.Collections.Generic;
 
-namespace BotLib.FSM.HelperStates
+namespace BotLib.Fsm.HelperStates
 {
     public abstract class MultipleCheckBoxButtonsState : MultipleButtonsState
     {
