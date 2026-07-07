@@ -14,7 +14,7 @@ namespace BotLib.Engine.AdminTasks
 
         private Timer TasksTimer = new Timer(500);
 
-        public AdminTasker(TelegramFSMBot Bot)
+        public AdminTasker(TelegramFsmBot Bot)
         {
             this.Bot = Bot;
             TasksTimer.Elapsed += AdminTaskerTimerElapsed;
@@ -23,7 +23,7 @@ namespace BotLib.Engine.AdminTasks
 
         public event EventHandler<AdminTaskCompleteEventArgs> AdminTaskComplete;
 
-        public TelegramFSMBot Bot { get; }
+        public TelegramFsmBot Bot { get; }
 
         public void Enqueue(AdminTask task)
         {
@@ -86,7 +86,7 @@ namespace BotLib.Engine.AdminTasks
 
                     case AdminTaskType.ChatInfo:
                         {
-                            Chat c = Bot.GetChatAsync(task.ChatId).Result;
+                            var c = Bot.GetChatAsync(task.ChatId).Result;
                             (task as ChatInfoAdminTask).SetChatInfo(c.Title, c.InviteLink, c.Username);
                         }
                         break;

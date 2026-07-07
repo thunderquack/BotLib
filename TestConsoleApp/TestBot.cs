@@ -4,7 +4,7 @@ using System.Net.Http;
 
 namespace TestConsoleApp
 {
-    internal class TestBot : TelegramFSMBot
+    internal class TestBot : TelegramFsmBot
     {
         public const long TEST_CHAT = 123;
 

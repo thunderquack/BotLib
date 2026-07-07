@@ -22,7 +22,7 @@ using Telegram.Bot.Types.Payments;
 
 namespace BotLib.Engine
 {
-    public abstract class TelegramFSMBot : TelegramBotClient
+    public abstract class TelegramFsmBot : TelegramBotClient
     {
         internal TelegramMessageSender NonPriorityMessageSender;
         protected AdminTasker AdminTasker;
@@ -37,7 +37,7 @@ namespace BotLib.Engine
         private Type initStateType;
         private Type parametricInitStateType;
 
-        protected TelegramFSMBot(string token, Type initStateType, Type parametricInitStateType, Type botMachineType, HttpClient httpClient = null, bool DebugMode = false, int sendingInterval = 50, int nonPrioritySendingInterval = 1000) : base(token, httpClient)
+        protected TelegramFsmBot(string token, Type initStateType, Type parametricInitStateType, Type botMachineType, HttpClient httpClient = null, bool DebugMode = false, int sendingInterval = 50, int nonPrioritySendingInterval = 1000) : base(token, httpClient)
         {
             this.DebugMode = DebugMode;
             sender = new TelegramMessageSender(this, sendingInterval);
@@ -213,11 +213,11 @@ namespace BotLib.Engine
                 // UpdateType.ChannelPost:
                 // UpdateType.EditedChannelPost:
                 // UpdateType.ShippingQuery:
-                UpdateType.PreCheckoutQuery => AnswerPreCheckoutQuetry(botClient as TelegramFSMBot, update.PreCheckoutQuery!),
+                UpdateType.PreCheckoutQuery => AnswerPreCheckoutQuetry(botClient as TelegramFsmBot, update.PreCheckoutQuery!),
                 // UpdateType.Poll:
-                UpdateType.Message => TelegramMessage(botClient as TelegramFSMBot, update.Message!),
+                UpdateType.Message => TelegramMessage(botClient as TelegramFsmBot, update.Message!),
                 // UpdateType.EditedMessage => BotOnMessageReceived(botClient, update.EditedMessage!),
-                UpdateType.CallbackQuery => TelegramCallbackQuery(botClient as TelegramFSMBot, update.CallbackQuery!),
+                UpdateType.CallbackQuery => TelegramCallbackQuery(botClient as TelegramFsmBot, update.CallbackQuery!),
                 //UpdateType.InlineQuery => BotOnInlineQueryReceived(botClient, update.InlineQuery!),
                 //UpdateType.ChosenInlineResult => BotOnChosenInlineResultReceived(botClient, update.ChosenInlineResult!),
                 _ => UnknownUpdateHandlerAsync(botClient, update)
@@ -270,7 +270,7 @@ namespace BotLib.Engine
                                cts.Token);
         }
 
-        private static async Task AnswerPreCheckoutQuetry(TelegramFSMBot botClient, PreCheckoutQuery preCheckoutQuery)
+        private static async Task AnswerPreCheckoutQuetry(TelegramFsmBot botClient, PreCheckoutQuery preCheckoutQuery)
         {
             try
             {
@@ -291,7 +291,7 @@ namespace BotLib.Engine
             }
         }
 
-        private static async Task TelegramCallbackQuery(TelegramFSMBot bot, CallbackQuery callbackQuery)
+        private static async Task TelegramCallbackQuery(TelegramFsmBot bot, CallbackQuery callbackQuery)
         {
             long UserId = callbackQuery.From.Id;
             string CallbackData = callbackQuery.Data;
@@ -300,7 +300,7 @@ namespace BotLib.Engine
             bot.Dispatch(command);
         }
 
-        private static async Task TelegramMessage(TelegramFSMBot bot, Message message)
+        private static async Task TelegramMessage(TelegramFsmBot bot, Message message)
         {
             if (message.Type == MessageType.Text)
             {
@@ -355,7 +355,7 @@ namespace BotLib.Engine
                 EventHandler<PaymentEventArgs> handler = bot.PaymentReceived;
                 handler.Invoke(bot, pea);
             }
-            if (message.Type == MessageType.ChatMembersAdded)
+            if (message.Type == MessageType.NewChatMembers)
             {
                 Console.WriteLine(message.NewChatMembers);
             }
