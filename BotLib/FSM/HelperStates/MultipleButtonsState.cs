@@ -4,13 +4,9 @@ using Telegram.Bot.Types.Enums;
 
 namespace BotLib.Fsm.HelperStates
 {
-    public abstract class MultipleButtonsState : BotState
+    public abstract class MultipleButtonsState(long UserId, BotMachine Machine) : BotState(UserId, Machine)
     {
         protected TelegramTextMessageWithKeyboard ActiveMessage;
-
-        public MultipleButtonsState(long UserId, BotMachine Machine) : base(UserId, Machine)
-        {
-        }
 
         protected abstract Dictionary<string, string> ButtonList { get; }
         protected abstract bool DisableWebPreview { get; }

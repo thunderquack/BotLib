@@ -2,12 +2,8 @@
 
 namespace BotLib.Fsm.HelperStates
 {
-    public abstract class TwoButtonsState : MultipleButtonsState
+    public abstract class TwoButtonsState(long UserId, BotMachine Machine) : MultipleButtonsState(UserId, Machine)
     {
-        protected TwoButtonsState(long UserId, BotMachine Machine) : base(UserId, Machine)
-        {
-        }
-
         protected abstract string ButtonACommand { get; }
 
         protected abstract string ButtonAText { get; }

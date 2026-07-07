@@ -13,7 +13,7 @@ namespace BotLib.Fsm.HelperStates
         private List<string> CheckedOptions;
 
         private string MainButtonCommand;
-        private Random Random = new Random();
+        private readonly Random Random = new();
 
         public MultipleCheckBoxButtonsState(long UserId, BotMachine Machine) : base(UserId, Machine)
         {
