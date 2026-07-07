@@ -12,7 +12,7 @@ namespace BotLib.Engine
     public class TelegramMessageSender
     {
         private const int SENDING_INTERVAL = 50;
-        private readonly TelegramFSMBot bot;
+        private readonly TelegramFsmBot bot;
         private readonly LinkedList<TelegramMessage> queue;
         private readonly Timer sendTimer;
 
@@ -20,7 +20,7 @@ namespace BotLib.Engine
         /// Creates an instance of Sender
         /// </summary>
         /// <param name="bot">Reference to the bot</param>
-        public TelegramMessageSender(TelegramFSMBot bot, bool logMessage = false)
+        public TelegramMessageSender(TelegramFsmBot bot, bool logMessage = false)
         {
             this.bot = bot;
             queue = new LinkedList<TelegramMessage>();
@@ -35,7 +35,7 @@ namespace BotLib.Engine
         /// </summary>
         /// <param name="bot">Reference to the bot</param>
         /// <param name="SendingInterval">Interval of sending in milliseconds</param>
-        public TelegramMessageSender(TelegramFSMBot bot, int SendingInterval = 50, bool logMessage = false)
+        public TelegramMessageSender(TelegramFsmBot bot, int SendingInterval = 50, bool logMessage = false)
         {
             this.bot = bot;
             queue = new LinkedList<TelegramMessage>();

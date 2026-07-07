@@ -9,7 +9,7 @@ namespace BotLib.FSM
     {
         private readonly Type InitStateType;
 
-        protected BotMachine(long UserId, TelegramMessageSender sender, Type InitStateType, TelegramFSMBot Bot)
+        protected BotMachine(long UserId, TelegramMessageSender sender, Type InitStateType, TelegramFsmBot Bot)
         {
             this.UserId = UserId;
             this.Sender = sender;
@@ -23,7 +23,7 @@ namespace BotLib.FSM
         public event EventHandler<ParametricStartEventArgs> ParametricStartReceived;
 
         public BotState ActiveState { get; private set; }
-        public virtual TelegramFSMBot Bot { get; }
+        public virtual TelegramFsmBot Bot { get; }
         public string BotMe => Bot.me;
         public int LastMessageId { get; private set; }
 

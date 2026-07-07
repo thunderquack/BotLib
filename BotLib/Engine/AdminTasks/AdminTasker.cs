@@ -14,7 +14,7 @@ namespace BotLib.Engine.AdminTasks
 
         private Timer TasksTimer = new Timer(500);
 
-        public AdminTasker(TelegramFSMBot Bot)
+        public AdminTasker(TelegramFsmBot Bot)
         {
             this.Bot = Bot;
             TasksTimer.Elapsed += AdminTaskerTimerElapsed;
@@ -23,7 +23,7 @@ namespace BotLib.Engine.AdminTasks
 
         public event EventHandler<AdminTaskCompleteEventArgs> AdminTaskComplete;
 
-        public TelegramFSMBot Bot { get; }
+        public TelegramFsmBot Bot { get; }
 
         public void Enqueue(AdminTask task)
         {
