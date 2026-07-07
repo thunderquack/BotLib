@@ -86,7 +86,7 @@ namespace BotLib.Engine.AdminTasks
 
                     case AdminTaskType.ChatInfo:
                         {
-                            Chat c = Bot.GetChatAsync(task.ChatId).Result;
+                            var c = Bot.GetChatAsync(task.ChatId).Result;
                             (task as ChatInfoAdminTask).SetChatInfo(c.Title, c.InviteLink, c.Username);
                         }
                         break;

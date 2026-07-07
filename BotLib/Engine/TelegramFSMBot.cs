@@ -355,7 +355,7 @@ namespace BotLib.Engine
                 EventHandler<PaymentEventArgs> handler = bot.PaymentReceived;
                 handler.Invoke(bot, pea);
             }
-            if (message.Type == MessageType.ChatMembersAdded)
+            if (message.Type == MessageType.NewChatMembers)
             {
                 Console.WriteLine(message.NewChatMembers);
             }
