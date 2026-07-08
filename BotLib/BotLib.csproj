@@ -9,20 +9,20 @@
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<DebugType>Embedded</DebugType>
 		<IncludeSymbols>true</IncludeSymbols>
-    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+		<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
 		<EmbedUntrackedSources>true</EmbedUntrackedSources>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="GitVersion.MsBuild" Version="6.8.1">
+		<PackageReference Include="GitVersion.MsBuild">
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.300">
+		<PackageReference Include="Microsoft.SourceLink.GitHub" >
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
-		<PackageReference Include="newtonsoft.json" Version="13.0.4" />
-		<PackageReference Include="Telegram.Bot" Version="22.10.1" />
+		<PackageReference Include="newtonsoft.json"  />
+		<PackageReference Include="Telegram.Bot" />
 	</ItemGroup>
 
 </Project>
