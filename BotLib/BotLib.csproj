@@ -21,7 +21,6 @@
 		<PackageReference Include="Microsoft.SourceLink.GitHub" >
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
-		<PackageReference Include="newtonsoft.json"  />
 		<PackageReference Include="Telegram.Bot" />
 	</ItemGroup>
 

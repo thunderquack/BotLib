@@ -1,5 +1,5 @@
-﻿using Newtonsoft.Json;
-using System;
+﻿using System;
+using System.Text.Json;
 
 namespace BotLib.Engine
 {
@@ -15,7 +15,7 @@ namespace BotLib.Engine
                     this["StartTime"] = BotUtils.DateTimeToJsonString(DateTime.UtcNow);
                 return BotUtils.JsonStringToDateTime(this["StartTime"]);
             }
-            set => this["StartTime"] = JsonConvert.SerializeObject(value);
+            set => this["StartTime"] = JsonSerializer.Serialize(value);
         }
 
         public FsmBotConfig(string FileName) : base(FileName)

@@ -10,7 +10,6 @@
 		<PackageVersion  Include="Microsoft.SourceLink.GitHub" Version="10.0.300">
 			<PrivateAssets>all</PrivateAssets>
 		</PackageVersion >
-		<PackageVersion  Include="newtonsoft.json" Version="13.0.4" />
 		<PackageVersion  Include="Telegram.Bot" Version="22.10.1" />
 	</ItemGroup>
 </Project>
