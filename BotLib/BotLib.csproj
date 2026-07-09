@@ -5,6 +5,7 @@
 		<Copyright>Egor Ivanov in cooperation with Nina Makon, Berlin - Moscow, 2022</Copyright>
 		<Authors>Egor Ivanov</Authors>
 		<Description>Telegram Bot library which manipulates with states like Finite State Machine</Description>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<DebugType>Embedded</DebugType>
@@ -22,6 +23,10 @@
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
 		<PackageReference Include="Telegram.Bot" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\README.md" Pack="true" PackagePath="\" Link="README.md" />
 	</ItemGroup>
 
 </Project>
