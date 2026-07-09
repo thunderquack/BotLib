@@ -4,6 +4,7 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="BotLib/BotLib.csproj" />
+  <Project Path="BotLib.Tests/BotLib.Tests.csproj" />
   <Project Path="TestConsoleApp/TestConsoleApp.csproj">
     <Build Solution="Release|*" Project="false" />
   </Project>

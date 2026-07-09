@@ -88,7 +88,7 @@ namespace BotLib.Engine
 
         public bool AnswerToFilesWithType { get; protected set; } = false;
         public bool DebugMode { get; } = false;
-        public string me { get; private set; }
+        public string me { get; protected set; }
 
         public bool NonPriorityMessageSenderLoggingEnabled
         {
@@ -117,6 +117,8 @@ namespace BotLib.Engine
         }
 
         public bool terminate { get; set; } = false;
+
+        internal TelegramMessageSender MessageSender => sender;
 
         protected double MessageSenderInterval
         {
@@ -404,7 +406,7 @@ namespace BotLib.Engine
             machines[parametricStartEvent.UserId].ReceiveParametricStart(parametricStartEvent);
         }
 
-        private void Init()
+        protected virtual void Init()
         {
             System.Reflection.Assembly assembly = System.Reflection.Assembly.GetExecutingAssembly();
             FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(assembly.Location);

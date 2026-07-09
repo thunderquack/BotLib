@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Timers;
 using Telegram.Bot;
 using Telegram.Bot.Types;
@@ -54,6 +55,16 @@ namespace BotLib.Engine
         }
 
         public bool LoggingEnabled { get; set; } = false;
+
+        internal IReadOnlyCollection<TelegramMessage> SnapshotQueue()
+        {
+            return queue.ToArray();
+        }
+
+        internal void StopProcessing()
+        {
+            sendTimer.Stop();
+        }
 
         public void Add(TelegramMessage telegramMessage)
         {
