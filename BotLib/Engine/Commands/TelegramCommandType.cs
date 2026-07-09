@@ -8,6 +8,6 @@
         ButtonPressed,
         PaymentReceived,
         Empty,
-        Geo
+        Geo,
     }
 }

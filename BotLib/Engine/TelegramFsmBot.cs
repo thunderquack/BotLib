@@ -352,10 +352,10 @@ namespace BotLib.Engine
             }
             if (message.Type == MessageType.Location || (message.Type == MessageType.Venue && message.Location != null))
             {
-                double[] coords = new double[2];
-                coords[0] = message.Location.Latitude;
-                coords[1] = message.Location.Longitude;
-                TelegramGeoCommand command = new TelegramGeoCommand(message.From.Id, coords);
+                TelegramGeoCommand command = new TelegramGeoCommand(
+                    message.From.Id,
+                    message.Location.Latitude,
+                    message.Location.Longitude);
                 command.SetMessage(message);
                 bot.Dispatch(command);
             }
