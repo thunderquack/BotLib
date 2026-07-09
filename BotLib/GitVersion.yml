@@ -9,15 +9,9 @@ branches:
     prevent-increment:
       of-merged-branch: true
       when-current-commit-tagged: true
-  feature:
-    regex: ^features?[/-](?<BranchName>.+)
-    label: ''
-    increment: Patch
-    prevent-increment:
-      when-current-commit-tagged: true
-  unknown:
-    regex: (?<BranchName>.+)
-    label: ''
+  prerelease:
+    regex: .+
+    label: pre
     increment: Patch
     prevent-increment:
       when-current-commit-tagged: true
