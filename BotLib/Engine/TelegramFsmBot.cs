@@ -179,13 +179,19 @@ namespace BotLib.Engine
         public abstract bool PerformPreCheckoutQuery(string InvoiceId, ref string OopsAnser);
 
         [Obsolete("SetBotMachineType is deprecated, please use constructor with types instead.")]
-        public abstract void SetBotMachineType();
+        public virtual void SetBotMachineType()
+        {
+        }
 
         [Obsolete("SetInitStateType is deprecated, please use constructor with types instead.")]
-        public abstract void SetInitStateType();
+        public virtual void SetInitStateType()
+        {
+        }
 
         [Obsolete("SetParametricInitStateType is deprecated, please use constructor with types instead.")]
-        public abstract void SetParametricInitStateType();
+        public virtual void SetParametricInitStateType()
+        {
+        }
 
         internal void SetLastMessageId(long ChatId, int MessageId)
         {
