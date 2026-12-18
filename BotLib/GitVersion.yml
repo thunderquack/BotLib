@@ -1,17 +1,19 @@
-mode: ContinuousDelivery
-increment: Patch
-branches:
-  main:
-    regex: ^master$|^main$
-    label: ''
-    increment: Patch
-    is-main-branch: true
-    prevent-increment:
-      of-merged-branch: true
-      when-current-commit-tagged: true
-  prerelease:
-    regex: .+
-    label: pre
-    increment: Patch
-    prevent-increment:
-      when-current-commit-tagged: true
+calculation:
+  branches:
+    main:
+      increment: Patch
+      is-main-branch: true
+      label: ''
+      prevent-increment:
+        of-merged-branch: true
+        when-current-commit-tagged: true
+      regex: "^master$|^main$"
+    prerelease:
+      increment: Patch
+      label: pre
+      prevent-increment:
+        when-current-commit-tagged: true
+      regex: .+
+  increment: Patch
+  mode: ContinuousDelivery
+output: {}
