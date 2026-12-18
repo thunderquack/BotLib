@@ -13,6 +13,6 @@
 		</PackageVersion >
 		<PackageVersion Include="MSTest.TestAdapter" Version="3.10.4" />
 		<PackageVersion Include="MSTest.TestFramework" Version="3.10.4" />
-		<PackageVersion  Include="Telegram.Bot" Version="22.10.1" />
+		<PackageVersion  Include="Telegram.Bot" Version="22.10.5.2" />
 	</ItemGroup>
 </Project>

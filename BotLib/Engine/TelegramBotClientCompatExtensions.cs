@@ -11,7 +11,7 @@ namespace Telegram.Bot
 {
     internal static class TelegramBotClientCompatExtensions
     {
-        public static Task<User> GetMeAsync(this ITelegramBotClient botClient, CancellationToken cancellationToken = default) =>
+        public static Task<BotFullInfo> GetMeAsync(this ITelegramBotClient botClient, CancellationToken cancellationToken = default) =>
             botClient.GetMe(cancellationToken);
 
         public static Task<Message> SendTextMessageAsync(this ITelegramBotClient botClient, ChatId chatId, string text,
