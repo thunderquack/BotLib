@@ -25,21 +25,6 @@ namespace TestConsoleApp
             return true;
         }
 
-        public override void SetBotMachineType()
-        {
-            SetBotMachineType(typeof(TestMachine));
-        }
-
-        public override void SetInitStateType()
-        {
-            SetInitStateType(typeof(TestMultipleButtonsState));
-        }
-
-        public override void SetParametricInitStateType()
-        {
-            SetParametricInitStateType(typeof(TestFirstState));
-        }
-
         protected override bool IsException(TelegramCommand command)
         {
             return false;

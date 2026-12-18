@@ -88,7 +88,7 @@ namespace BotLib.Engine
 
         public bool AnswerToFilesWithType { get; protected set; } = false;
         public bool DebugMode { get; } = false;
-        public string me { get; private set; }
+        public string me { get; protected set; }
 
         public bool NonPriorityMessageSenderLoggingEnabled
         {
@@ -117,6 +117,8 @@ namespace BotLib.Engine
         }
 
         public bool terminate { get; set; } = false;
+
+        internal TelegramMessageSender MessageSender => sender;
 
         protected double MessageSenderInterval
         {
@@ -177,15 +179,6 @@ namespace BotLib.Engine
         }
 
         public abstract bool PerformPreCheckoutQuery(string InvoiceId, ref string OopsAnser);
-
-        [Obsolete("SetBotMachineType is deprecated, please use constructor with types instead.")]
-        public abstract void SetBotMachineType();
-
-        [Obsolete("SetInitStateType is deprecated, please use constructor with types instead.")]
-        public abstract void SetInitStateType();
-
-        [Obsolete("SetParametricInitStateType is deprecated, please use constructor with types instead.")]
-        public abstract void SetParametricInitStateType();
 
         internal void SetLastMessageId(long ChatId, int MessageId)
         {
@@ -361,10 +354,10 @@ namespace BotLib.Engine
             }
             if (message.Type == MessageType.Location || (message.Type == MessageType.Venue && message.Location != null))
             {
-                double[] coords = new double[2];
-                coords[0] = message.Location.Latitude;
-                coords[1] = message.Location.Longitude;
-                TelegramGeoCommand command = new TelegramGeoCommand(message.From.Id, coords);
+                TelegramGeoCommand command = new TelegramGeoCommand(
+                    message.From.Id,
+                    message.Location.Latitude,
+                    message.Location.Longitude);
                 command.SetMessage(message);
                 bot.Dispatch(command);
             }
@@ -413,7 +406,7 @@ namespace BotLib.Engine
             machines[parametricStartEvent.UserId].ReceiveParametricStart(parametricStartEvent);
         }
 
-        private void Init()
+        protected virtual void Init()
         {
             System.Reflection.Assembly assembly = System.Reflection.Assembly.GetExecutingAssembly();
             FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(assembly.Location);

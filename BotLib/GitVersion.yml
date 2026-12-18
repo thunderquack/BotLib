@@ -1,21 +1,19 @@
-﻿mode: ContinuousDelivery
-increment: Inherit
-branches:
-    master:
-        regex: master$
-        mode: ContinuousDelivery
-        tag: ''
-        increment: Minor
-        prevent-increment-of-merged-branch-version: true
-        track-merge-target: false
-        tracks-release-branches: false
-        is-release-branch: true
-    feature:
-        regex: f(eature)?[-/]
-        mode: ContinuousDeployment
-        tag: alpha
-        increment: Patch
-        prevent-increment-of-merged-branch-version: false
-        track-merge-target: false
-        tracks-release-branches: false
-        is-release-branch: false
+calculation:
+  branches:
+    main:
+      increment: Patch
+      is-main-branch: true
+      label: ''
+      prevent-increment:
+        of-merged-branch: true
+        when-current-commit-tagged: true
+      regex: "^master$|^main$"
+    prerelease:
+      increment: Patch
+      label: pre
+      prevent-increment:
+        when-current-commit-tagged: true
+      regex: .+
+  increment: Patch
+  mode: ContinuousDelivery
+output: {}

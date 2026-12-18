@@ -1,6 +1,6 @@
-﻿using Newtonsoft.Json;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
+using System.Text.Json;
 
 namespace BotLib
 {
@@ -17,7 +17,8 @@ namespace BotLib
                 content = File.ReadAllText(FileName);
             try
             {
-                Parameters = JsonConvert.DeserializeObject(content, typeof(Dictionary<string, string>)) as Dictionary<string, string>;
+                Parameters = JsonSerializer.Deserialize<Dictionary<string, string>>(content)
+                             ?? new Dictionary<string, string>();
             }
             catch
             {
@@ -48,7 +49,7 @@ namespace BotLib
         private void Save()
         {
             Directory.CreateDirectory(Path.GetDirectoryName(FileName));
-            File.WriteAllText(FileName, JsonConvert.SerializeObject(Parameters));
+            File.WriteAllText(FileName, JsonSerializer.Serialize(Parameters));
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -7,6 +6,7 @@ using System.IO;
 using System.Numerics;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 
 namespace BotLib
 {
@@ -14,7 +14,7 @@ namespace BotLib
     {
         public static string DateTimeToJsonString(DateTime dateTime)
         {
-            return JsonConvert.SerializeObject(dateTime);
+            return JsonSerializer.Serialize(dateTime);
         }
 
         public static long DemaskString(string Value)
@@ -32,10 +32,9 @@ namespace BotLib
 
             return BitConverter.ToInt64(byteArray);
         }
-
-        public static DateTime JsonStringToDateTime(string JsonString)
+        public static DateTime JsonStringToDateTime(string jsonString)
         {
-            return (DateTime)JsonConvert.DeserializeObject(JsonString, typeof(DateTime));
+            return JsonSerializer.Deserialize<DateTime>(jsonString);
         }
 
         public static void LogException(Exception exception)

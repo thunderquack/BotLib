@@ -1,5 +1,5 @@
-﻿using Newtonsoft.Json;
-using System;
+﻿using System;
+using System.Text.Json;
 
 namespace BotLib.Engine.Messages
 {
@@ -19,7 +19,7 @@ namespace BotLib.Engine.Messages
 
         public override string ToString()
         {
-            return JsonConvert.SerializeObject(this);
+            return JsonSerializer.Serialize(this);
         }
 
         protected abstract void SetMessageType();
